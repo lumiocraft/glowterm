@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/botyoiu852/lumio-glowterm/internal/scenes"
+	"github.com/lumiocraft/lumio-glowterm/internal/scenes"
 )
 
 var version = "1.0.0"
