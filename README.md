@@ -2,6 +2,8 @@
 
 # Lumio Glowterm
 
+[![CI](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-glowterm)](https://github.com/lumiocraft/lumio-glowterm/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Dark, glowing screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
 
 ![Six scenes](assets/scenes.png)
@@ -37,3 +39,14 @@ Go 1.22 or newer: `go test ./... && go build .` Pure Go, no cgo.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Verify your download
+
+Each release includes `SHA256SUMS.txt`. Check your ZIP before running it:
+
+```
+# Linux / macOS
+sha256sum -c SHA256SUMS.txt --ignore-missing
+# Windows PowerShell
+Get-FileHash .\<zip-name>.zip -Algorithm SHA256
+```
