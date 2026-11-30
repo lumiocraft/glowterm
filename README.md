@@ -1,2 +1,39 @@
-# lumio-glowterm
-Terminal screensaver with 6 glow scenes and 6 palettes. Original, Go stdlib only, no network, MIT.
+<p align="center"><img src="assets/demo.gif" alt="Lumio Glowterm aurora scene" width="560"></p>
+
+# Lumio Glowterm
+
+Dark, glowing screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
+
+![Six scenes](assets/scenes.png)
+
+```
+lumio-glowterm                              # aurora in your terminal, Ctrl+C to quit
+lumio-glowterm --scene grid --palette neon  # synthwave
+lumio-glowterm --scene all --cycle 15       # cycle every scene
+lumio-glowterm --list                       # scenes and palettes
+```
+
+## Scenes and palettes
+
+aurora, rain, embers, grid, plasma, rings. Palettes: aura, neon, toxic, ember, ice, mono.
+
+Options: `--fps` (5 to 60), `--speed`, `--duration SECONDS`, `--cycle SECONDS` (with `--scene all`), `--width`, `--height`, `--export-png FILE`, `--export-gif FILE`, `--version`.
+
+## Why it is light
+
+Every scene is a pure function of position and time, with no particles to track and no state. It draws two pixels per character cell using half-block characters and 24-bit colour, and only redraws from the top, so CPU use stays low. Idle cost is one timer.
+
+## Honest limits
+
+- Needs a terminal with 24-bit colour: Windows Terminal, iTerm2, GNOME Terminal, kitty, most modern ones. The very old Windows console host may show wrong colours.
+- Terminal size is read once at start. Resize, then restart (or pass `--width`/`--height`).
+- It is a decoration, not a lock screen. It does not hide your session or lock anything.
+- Tested by unit tests (every scene in every palette: deterministic, lit, moves over time, safe on tiny and huge canvases; frame layout) on Linux, Windows and macOS CI. Not tested on every terminal emulator. The preview images are rendered by the same scene code, not screen captures.
+
+## Build it yourself
+
+Go 1.22 or newer: `go test ./... && go build .` Pure Go, no cgo.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
