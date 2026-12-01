@@ -1,4 +1,4 @@
-// Lumio Glowterm: dark, glowing terminal screensaver scenes. No dependencies.
+// Lumio Glowterm: dark terminal screensaver scenes. No dependencies.
 package main
 
 import (
@@ -17,7 +17,7 @@ import (
 	"github.com/lumiocraft/lumio-glowterm/internal/scenes"
 )
 
-var version = "1.0.0"
+var version = "1.0.1"
 
 // frame draws one canvas (w columns, h pixel rows; two pixel rows per text row).
 func frame(sb *strings.Builder, s scenes.Scene, p scenes.Palette, w, h int, t float64) {
@@ -56,7 +56,7 @@ func rasterize(s scenes.Scene, p scenes.Palette, w, h int, t float64, cell int) 
 func main() {
 	var (
 		sceneName = flag.String("scene", "aurora", "scene name, or 'all' to cycle (see --list)")
-		palName   = flag.String("palette", "aura", "aura, neon, toxic, ember, ice, mono")
+		palName   = flag.String("palette", "amber", "amber, rust, toxic, ember, sand, mono (aura, neon, ice still work)")
 		fps       = flag.Int("fps", 24, "frames per second (5..60)")
 		speed     = flag.Float64("speed", 1, "animation speed multiplier")
 		duration  = flag.Float64("duration", 0, "stop after this many seconds (0 = until Ctrl+C)")

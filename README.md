@@ -4,20 +4,20 @@
 
 [![CI](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-glowterm?color=555555)](https://github.com/lumiocraft/lumio-glowterm/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
-Dark, glowing screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
+Dark screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
 
 ![Six scenes](assets/scenes.png)
 
 ```
 lumio-glowterm                              # aurora in your terminal, Ctrl+C to quit
-lumio-glowterm --scene grid --palette neon  # synthwave
+lumio-glowterm --scene grid --palette rust  # synthwave in warm colors
 lumio-glowterm --scene all --cycle 15       # cycle every scene
 lumio-glowterm --list                       # scenes and palettes
 ```
 
 ## Scenes and palettes
 
-aurora, rain, embers, grid, plasma, rings. Palettes: aura, neon, toxic, ember, ice, mono.
+aurora, rain, embers, grid, plasma, rings. Palettes: amber (default), rust, toxic, ember, sand, mono. The 1.0.0 names `aura`, `neon` and `ice` still work and map to amber, rust and sand. Colors are flat: each palette has 8 solid levels, with no smooth blending between them.
 
 Options: `--fps` (5 to 60), `--speed`, `--duration SECONDS`, `--cycle SECONDS` (with `--scene all`), `--width`, `--height`, `--export-png FILE`, `--export-gif FILE`, `--version`.
 

@@ -22,16 +22,25 @@ type Palette struct {
 
 // Palettes available on the command line.
 var Palettes = []Palette{
-	{"aura", []RGB{{4, 2, 16}, {60, 20, 140}, {150, 70, 255}, {255, 190, 120}}},
-	{"neon", []RGB{{2, 4, 14}, {0, 90, 140}, {0, 229, 255}, {255, 45, 210}}},
+	{"amber", []RGB{{12, 8, 4}, {110, 62, 12}, {245, 158, 11}, {255, 236, 180}}},
+	{"rust", []RGB{{12, 4, 2}, {110, 30, 12}, {225, 80, 30}, {255, 205, 150}}},
 	{"toxic", []RGB{{1, 6, 1}, {10, 80, 10}, {120, 255, 0}, {230, 255, 120}}},
 	{"ember", []RGB{{10, 2, 1}, {120, 20, 0}, {255, 100, 20}, {255, 230, 140}}},
-	{"ice", []RGB{{2, 6, 16}, {20, 70, 170}, {120, 210, 255}, {235, 250, 255}}},
+	{"sand", []RGB{{10, 8, 5}, {95, 75, 42}, {212, 182, 122}, {250, 241, 222}}},
 	{"mono", []RGB{{0, 0, 0}, {60, 60, 60}, {170, 170, 170}, {255, 255, 255}}},
 }
 
+// aliases keeps the 1.0.0 palette names working: those palettes were blue, purple or cyan.
+var aliases = map[string]string{"aura": "amber", "neon": "rust", "ice": "sand"}
+
+// Steps is how many flat color levels a ramp has. Colors do not blend smoothly.
+const Steps = 8
+
 // FindPalette returns the named palette.
 func FindPalette(name string) (Palette, bool) {
+	if a, ok := aliases[name]; ok {
+		name = a
+	}
 	for _, p := range Palettes {
 		if p.Name == name {
 			return p, true
@@ -46,6 +55,7 @@ func (p Palette) Ramp(v float64) RGB {
 		v = 0
 	}
 	v = math.Max(0, math.Min(1, v))
+	v = math.Floor(v*(Steps-1)+0.5) / (Steps - 1) // snap to one of Steps solid levels
 	f := v * float64(len(p.Stops)-1)
 	i := int(f)
 	if i >= len(p.Stops)-1 {
@@ -68,7 +78,7 @@ func hash(n int) float64 {
 // All scenes in menu order.
 var All = []Scene{
 	{"aurora", "slow northern-lights ribbons", aurora},
-	{"rain", "neon rain falling in columns", rain},
+	{"rain", "rain falling in columns", rain},
 	{"embers", "sparks drifting upward", embers},
 	{"grid", "synthwave horizon and moving floor grid", grid},
 	{"plasma", "classic demoscene plasma, dark and glowing", plasma},
