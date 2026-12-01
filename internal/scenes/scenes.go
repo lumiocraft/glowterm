@@ -81,7 +81,7 @@ var All = []Scene{
 	{"rain", "rain falling in columns", rain},
 	{"embers", "sparks drifting upward", embers},
 	{"grid", "synthwave horizon and moving floor grid", grid},
-	{"plasma", "classic demoscene plasma, dark and glowing", plasma},
+	{"plasma", "classic demoscene plasma in flat bands", plasma},
 	{"rings", "rings expanding from the centre", rings},
 }
 
