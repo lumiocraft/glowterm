@@ -38,7 +38,8 @@ Every scene is a pure function of position and time, with no particles to track 
 ## Honest limits
 
 - Needs a terminal with 24-bit colour: Windows Terminal, iTerm2, GNOME Terminal, kitty, most modern ones. The very old Windows console host may show wrong colours.
-- Terminal size is read once at start. Resize, then restart (or pass `--width`/`--height`).
+- The terminal size is re-read about once a second, so resizing the window works. A fixed `--width`/`--height` turns that off.
+- Output must go to a terminal. If stdout is piped or redirected, glowterm exits with a message instead of writing escape codes (use `--export-png` or `--export-gif` to make files).
 - It is a decoration, not a lock screen. It does not hide your session or lock anything.
 - Tested by unit tests (every scene in every palette: deterministic, lit, moves over time, safe on tiny and huge canvases; frame layout) on Linux, Windows and macOS CI. Not tested on every terminal emulator. The preview images are rendered by the same scene code, not screen captures.
 

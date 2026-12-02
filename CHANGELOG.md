@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Resizing the terminal window now redraws at the new size (it used to need a restart).
+- `SIGTERM` restores the terminal like Ctrl+C does.
+- Piping or redirecting stdout gives a clear message and exit 1 instead of writing escape codes into the pipe.
+
 ## 1.0.1
 
 Colors and rendering look only.

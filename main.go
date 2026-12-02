@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/signal"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/lumiocraft/glowterm/internal/scenes"
@@ -107,6 +108,9 @@ func main() {
 		export(sc, pal, *expPNG, *expGIF, *speed)
 		return
 	}
+	if !isTerminal(os.Stdout) {
+		fatal("stdout is not a terminal, so there is nothing to animate. Run glowterm in a terminal, or use --export-png / --export-gif")
+	}
 	w, h := termSize()
 	if *width > 0 {
 		w = *width
@@ -121,12 +125,13 @@ func main() {
 	restore := enterTerminal()
 	defer restore()
 	sig := make(chan os.Signal, 1)
-	signal.Notify(sig, os.Interrupt)
+	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
 	out := bufio.NewWriterSize(os.Stdout, 1<<20)
 	start := time.Now()
 	tick := time.NewTicker(time.Second / time.Duration(*fps))
 	defer tick.Stop()
 	var sb strings.Builder
+	ticks := 0
 	for {
 		select {
 		case <-sig:
@@ -137,6 +142,17 @@ func main() {
 			if *duration > 0 && el > *duration {
 				restore()
 				return
+			}
+			// Follow window resizes about once a second (not when the size is fixed by flags).
+			ticks++
+			if ticks%*fps == 0 && *width == 0 && *height == 0 {
+				if nw, nh := termSize(); nw != w || nh*2 != h {
+					w, h = nw, nh*2
+					out.WriteString("\x1b[2J")
+					if w < 4 || h < 4 {
+						continue
+					}
+				}
 			}
 			cur := sc
 			if *sceneName == "all" {
@@ -181,6 +197,13 @@ func export(sc scenes.Scene, pal scenes.Palette, pngPath, gifPath string, speed 
 		check(gif.EncodeAll(f, g))
 		check(f.Close())
 	}
+}
+
+// isTerminal reports whether f is a character device (a console), so output
+// piped to a file or another program does not get raw escape codes.
+func isTerminal(f *os.File) bool {
+	info, err := f.Stat()
+	return err == nil && info.Mode()&os.ModeCharDevice != 0
 }
 
 func check(err error) {

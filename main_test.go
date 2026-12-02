@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os"
 	"strings"
 	"testing"
 
@@ -27,5 +28,16 @@ func TestOddHeightDoesNotPanic(t *testing.T) {
 	var sb strings.Builder
 	for _, s := range scenes.All {
 		frame(&sb, s, scenes.Palettes[0], 7, 5, 2)
+	}
+}
+
+func TestIsTerminalFalseForFiles(t *testing.T) {
+	f, err := os.CreateTemp(t.TempDir(), "out")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	if isTerminal(f) {
+		t.Fatal("a regular file is not a terminal")
 	}
 }
