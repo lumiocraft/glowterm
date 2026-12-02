@@ -1,10 +1,20 @@
-<p align="center"><img src="assets/demo.gif" alt="Glowterm aurora scene" width="560"></p>
-
 # Glowterm
 
 [![CI](https://github.com/lumiocraft/glowterm/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/glowterm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/glowterm?color=555555)](https://github.com/lumiocraft/glowterm/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Dark screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
+
+<p align="center"><img src="assets/demo.gif" alt="Glowterm aurora scene" width="560"></p>
+
+**1. Input.** Pick a scene and a palette.
+
+![Input: glowterm --list](assets/1-input.png)
+
+**2. Run.** Run it in your terminal, or export one frame to check a palette.
+
+![Run: one exported frame](assets/2-run.png)
+
+**3. Result.** All six scenes in the default palette.
 
 ![Six scenes](assets/scenes.png)
 
@@ -36,10 +46,6 @@ Every scene is a pure function of position and time, with no particles to track 
 
 Go 1.22 or newer: `go test ./... && go build .` Pure Go, no cgo.
 
-## License
-
-MIT, see [LICENSE](LICENSE).
-
 ## Verify your download
 
 Each release includes `SHA256SUMS.txt`. Check your ZIP before running it:
@@ -50,3 +56,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 # Windows PowerShell
 Get-FileHash .\<zip-name>.zip -Algorithm SHA256
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

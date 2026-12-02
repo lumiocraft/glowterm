@@ -86,7 +86,7 @@ func main() {
 	}
 	pal, ok := scenes.FindPalette(*palName)
 	if !ok {
-		fatal("unknown palette " + *palName)
+		fatal("unknown palette " + *palName + " (try --list)")
 	}
 	var sc scenes.Scene
 	if *sceneName != "all" {
