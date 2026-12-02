@@ -61,3 +61,7 @@ Get-FileHash .\<zip-name>.zip -Algorithm SHA256
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
