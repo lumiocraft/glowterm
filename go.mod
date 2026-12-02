@@ -1,3 +1,3 @@
-module github.com/lumiocraft/lumio-glowterm
+module github.com/lumiocraft/glowterm
 
 go 1.22.0

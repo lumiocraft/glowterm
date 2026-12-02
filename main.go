@@ -1,4 +1,4 @@
-// Lumio Glowterm: dark terminal screensaver scenes. No dependencies.
+// Glowterm: dark terminal screensaver scenes. No dependencies.
 package main
 
 import (
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lumiocraft/lumio-glowterm/internal/scenes"
+	"github.com/lumiocraft/glowterm/internal/scenes"
 )
 
 var version = "1.0.1"
@@ -70,7 +70,7 @@ func main() {
 	)
 	flag.Parse()
 	if *ver {
-		fmt.Println("Lumio Glowterm", version)
+		fmt.Println("Glowterm", version)
 		return
 	}
 	if *list {
@@ -190,7 +190,7 @@ func check(err error) {
 }
 
 func fatal(m string) {
-	fmt.Fprintln(os.Stderr, "lumio-glowterm:", m)
+	fmt.Fprintln(os.Stderr, "glowterm:", m)
 	os.Exit(1)
 }
 

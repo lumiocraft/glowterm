@@ -1,18 +1,18 @@
-<p align="center"><img src="assets/demo.gif" alt="Lumio Glowterm aurora scene" width="560"></p>
+<p align="center"><img src="assets/demo.gif" alt="Glowterm aurora scene" width="560"></p>
 
-# Lumio Glowterm
+# Glowterm
 
-[![CI](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-glowterm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-glowterm?color=555555)](https://github.com/lumiocraft/lumio-glowterm/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
+[![CI](https://github.com/lumiocraft/glowterm/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/glowterm/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/glowterm?color=555555)](https://github.com/lumiocraft/glowterm/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
 Dark screensaver scenes for your terminal. One small program, no install, no dependencies, no network. Windows, macOS and Linux. Free and open source (MIT).
 
 ![Six scenes](assets/scenes.png)
 
 ```
-lumio-glowterm                              # aurora in your terminal, Ctrl+C to quit
-lumio-glowterm --scene grid --palette rust  # synthwave in warm colors
-lumio-glowterm --scene all --cycle 15       # cycle every scene
-lumio-glowterm --list                       # scenes and palettes
+glowterm                              # aurora in your terminal, Ctrl+C to quit
+glowterm --scene grid --palette rust  # synthwave in warm colors
+glowterm --scene all --cycle 15       # cycle every scene
+glowterm --list                       # scenes and palettes
 ```
 
 ## Scenes and palettes

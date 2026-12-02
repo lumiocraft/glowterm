@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/lumiocraft/lumio-glowterm/internal/scenes"
+	"github.com/lumiocraft/glowterm/internal/scenes"
 )
 
 func TestFrameShape(t *testing.T) {
