@@ -27,7 +27,7 @@ glowterm --list                       # scenes and palettes
 
 ## Start here
 
-1. Download the ZIP for your system from [Releases](https://github.com/lumiocraft/glowterm/releases/latest): `Glowterm-1.0.2-windows-amd64.zip` for most Windows PCs, `Glowterm-1.0.2-linux-amd64.zip` for Linux, `Glowterm-1.0.2-darwin-arm64.zip` for an Apple-silicon Mac, and the matching `arm64` or `amd64` file otherwise.
+1. Download the ZIP for your system from [Releases](https://github.com/lumiocraft/glowterm/releases/latest): `glowterm-1.0.3-windows-amd64.zip` for most Windows PCs, `glowterm-1.0.3-linux-amd64.zip` for Linux, `glowterm-1.0.3-darwin-arm64.zip` for an Apple-silicon Mac, and the matching `arm64` or `amd64` file otherwise.
 2. Unpack it. There is nothing to install: the ZIP holds one program.
 3. Open a terminal in that folder and run it. On Windows that means PowerShell in the folder and `.\glowterm.exe`; on macOS and Linux it is `./glowterm`.
 
