@@ -25,6 +25,20 @@ glowterm --scene all --cycle 15       # cycle every scene
 glowterm --list                       # scenes and palettes
 ```
 
+## Start here
+
+1. Download the ZIP for your system from [Releases](https://github.com/lumiocraft/glowterm/releases/latest): `Glowterm-1.0.2-windows-amd64.zip` for most Windows PCs, `Glowterm-1.0.2-linux-amd64.zip` for Linux, `Glowterm-1.0.2-darwin-arm64.zip` for an Apple-silicon Mac, and the matching `arm64` or `amd64` file otherwise.
+2. Unpack it. There is nothing to install: the ZIP holds one program.
+3. Open a terminal in that folder and run it. On Windows that means PowerShell in the folder and `.\glowterm.exe`; on macOS and Linux it is `./glowterm`.
+
+   ```
+   glowterm             # aurora, Ctrl+C to quit
+   glowterm --list      # every scene and palette
+   glowterm --scene grid --palette rust
+   ```
+
+`Ctrl+C` stops it and your terminal is back as it was. Nothing is written to disk.
+
 ## Scenes and palettes
 
 aurora, rain, embers, grid, plasma, rings. Palettes: amber (default), rust, toxic, ember, sand, mono. The 1.0.0 names `aura`, `neon` and `ice` still work and map to amber, rust and sand. Colors are flat: each palette has 8 solid levels, with no smooth blending between them.
