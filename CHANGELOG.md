@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 - 2026-12-03
 
 - Resizing the terminal window now redraws at the new size (it used to need a restart).
 - `SIGTERM` restores the terminal like Ctrl+C does.
